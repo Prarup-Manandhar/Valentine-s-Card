@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sujina, will you be my Valentine? 💘</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      background: linear-gradient(135deg,#ffe0ec,#fff7fb);
+      overflow:hidden;
+    }
+    .card{
+      width:min(560px,92vw);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,120,170,0.25);
+      border-radius: 26px;
+      padding: 26px 22px 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      text-align:center;
+      position:relative;
+    }
+    h1{ margin: 10px 0 6px; font-size: clamp(24px,4vw,36px); }
+    p{ margin: 0 0 14px; opacity:0.82; line-height:1.35; }
+    .emoji{ font-size: 46px; margin-bottom: 6px; }
+    .gif-wrap{
+      width:min(420px, 86%);
+      margin: 10px auto 6px;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      background: #fff;
+    }
+    .gif-wrap img{ width:100%; display:block; }
+
+    .buttons{
+      display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+      margin-top: 16px;
+    }
+    button{
+      border:0; padding: 12px 18px; border-radius: 999px;
+      font-weight: 800; cursor:pointer; user-select:none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      -webkit-tap-highlight-color: transparent;
+    }
+    #yesBtn{
+      background:#ff3b8d; color:#fff; transform: scale(1);
+    }
+    #yesBtn:hover{ transform: scale(1.06); }
+
+    #noBtn{
+      background:#f1f1f5; color:#111;
+      position:absolute;
+      left:50%;
+      top: calc(50% + 150px);
+      transform: translate(-50%,-50%);
+      max-width: 80%;
+      white-space: nowrap;
+    }
+
+    .hint{ margin-top:12px; font-size:13px; opacity:0.7; }
+
+    .success{ display:none; animation: pop 350ms ease both; }
+    @keyframes pop{
+      from{ transform: scale(0.96); opacity:0; }
+      to{ transform: scale(1); opacity:1; }
+    }
+
+    .tiny{
+      font-size: 12px;
+      opacity: 0.65;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div id="main">
+      <div class="emoji">💘</div>
+      <h1>Sujina, will you be my Valentine?</h1>
+      <p>
+        I’m offering you: one (1) loyal human, unlimited bad jokes,
+        and premium-level affection. No refunds. 😌
+      </p>
+
+      <!-- GIF (swap the src if you want a different one) -->
+      <div class="gif-wrap" aria-label="cute gif">
+        <img
+          src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+          alt="Cute romantic gif"
+        />
+      </div>
+
+      <div class="buttons">
+        <button id="yesBtn" type="button">Yes 😍</button>
+      </div>
+
+      <button id="noBtn" type="button">No 🙄</button>
+
+      <div class="hint">Try clicking “No” if you dare 😈</div>
+      <div class="tiny">PS: This website is extremely stubborn about rejection.</div>
+    </div>
+
+    <div class="success" id="success">
+      <div class="emoji">🎉🥰</div>
+      <h1>LETS GOOOOO!!!</h1>
+      <p>
+        Sujina said YES 💞 <br />
+        Now I officially owe you a cute date + snacks + a million compliments.
+      </p>
+
+      <div class="gif-wrap">
+        <img
+          src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+          alt="Celebration gif"
+        />
+      </div>
+
+      <p style="margin-top:14px; opacity:0.85;">
+       I love you my valentines 🌹
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("card");
+    const main = document.getElementById("main");
+    const success = document.getElementById("success");
+
+    let noCount = 0;
+    let yesScale = 1;
+
+    const noTexts = [
+      "No 🙄",
+      "Are you sure? 😳",
+      "Sujinaaaa pls 😭",
+      "Maya Nachoda naa malaiii 🥺",
+      "Maya Please don't leave me 😵‍💫",
+      "Maya please don't naaaaaaaaa 💔",
+      "Maya Please Be fr right now 😤",
+      "Okay but I top up your bank account 😇",
+      "If you click this, it’s legally Yes 😌",
+      "Nice try. Still yes. 😏"
+    ];
+
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+    function moveNoButton(){
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const pad = 12;
+      const minX = pad;
+      const minY = pad;
+      const maxX = cardRect.width - btnRect.width - pad;
+      const maxY = cardRect.height - btnRect.height - pad;
+
+      const x = Math.random() * (maxX - minX) + minX;
+      const y = Math.random() * (maxY - minY) + minY;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      noBtn.style.transform = "translate(0,0)";
+    }
+
+    function makeYesBigger(){
+      yesScale = clamp(yesScale + 0.18, 1, 2.8);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function updateNoText(){
+      noCount++;
+      const idx = clamp(noCount, 0, noTexts.length - 1);
+      noBtn.textContent = noTexts[idx];
+    }
+
+    // Dodge on hover + click (desktop)
+    noBtn.addEventListener("mouseenter", () => {
+      updateNoText(); makeYesBigger(); moveNoButton();
+    });
+
+    noBtn.addEventListener("click", () => {
+      updateNoText(); makeYesBigger(); moveNoButton();
+    });
+
+    // Dodge on touch (mobile) before the tap finishes
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      updateNoText(); makeYesBigger(); moveNoButton();
+    }, { passive: false });
+
+    yesBtn.addEventListener("click", () => {
+      main.style.display = "none";
+      success.style.display = "block";
+    });
+
+    // Initial placement (so it looks neat before it starts running)
+    window.addEventListener("load", () => {
+      const r = card.getBoundingClientRect();
+      noBtn.style.left = `${r.width / 2}px`;
+      noBtn.style.top = `${r.height * 0.78}px`;
+      noBtn.style.transform = "translate(-50%, -50%)";
+    });
+  </script>
+</body>
+</html>
